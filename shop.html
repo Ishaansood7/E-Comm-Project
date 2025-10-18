@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop - Unicoz</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Add to Cart button animation (same as home page) */
+        .add-to-cart {
+            transition: transform 0.18s cubic-bezier(.4,0,.2,1), box-shadow 0.18s cubic-bezier(.4,0,.2,1);
+        }
+        .add-to-cart:hover {
+            transform: scale(1.06);
+            box-shadow: 0 4px 16px rgba(20,40,70,0.13);
+            background: #127afd;
+            color: #fff;
+        }
+        /* Page-scoped shop styles */
+        .shop-header {
+            max-width: 1200px;
+            margin: 40px auto 12px;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .shop-header h1 {
+            font-size: 1.9rem;
+            color: #192649;
+            margin: 0;
+        }
+
+        .season-tabs {
+            display: flex;
+            gap: 12px;
+            margin: 26px auto;
+            justify-content: center;
+        }
+
+        .season-tab {
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid #e4eef0;
+            background: #f8fbfb;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .season-tab.active {
+            background: #222;
+            color: #fff;
+        }
+
+        .collections {
+            max-width: 1200px;
+            margin: 20px auto 80px;
+            padding: 0 20px;
+        }
+
+        .collection {
+            display: none;
+            padding: 18px 0 36px 0;
+        }
+
+        .collection.active {
+            display: block;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 18px;
+        }
+
+        .product {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(20, 40, 70, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .product-title {
+            font-weight: 600;
+            color: #192649;
+            font-size: 1rem;
+        }
+
+        .product-price {
+            color: #127afd;
+            font-weight: 700;
+        }
+
+        .add-to-cart {
+            margin-top: auto;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #127afd;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media (max-width:700px) {
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+        <!-- Header/Navbar (canonical from index.html) -->
+        <header>
+        <nav class="navbar">
+            <div class="logo">unicoz</div>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="search-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#000" fill-rule="evenodd" d="M10.44 2.75a7.69 7.69 0 1 0 4.615 13.842c.058.17.154.329.29.464l3.84 3.84a1.21 1.21 0 0 0 1.71-1.712l-3.84-3.84a1.2 1.2 0 0 0-.463-.289A7.69 7.69 0 0 0 10.44 2.75m-5.75 7.69a5.75 5.75 0 1 1 11.5 0a5.75 5.75 0 0 1-11.5 0" clip-rule="evenodd"/></svg>
+                    <span>Search</span>
+                </button>
+                <button id="cart-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.04 2.292a.75.75 0 0 0-.497 1.416l.261.091c.668.235 1.107.39 1.43.549c.303.149.436.27.524.398c.09.132.16.314.2.677c.04.38.042.875.042 1.615V9.64c0 2.942.063 3.912.93 4.826c.866.914 2.26.914 5.05.914h5.302c1.561 0 2.342 0 2.893-.45c.552-.45.71-1.214 1.025-2.742l.5-2.425c.347-1.74.52-2.609.076-3.186S18.816 6 17.131 6H6.492a9 9 0 0 0-.043-.738c-.054-.497-.17-.95-.452-1.362c-.284-.416-.662-.682-1.103-.899c-.412-.202-.936-.386-1.552-.603zm7.2 6.583a.75.75 0 0 0-1.48.25l.529 3.118a.75.75 0 0 0 1.479-.25zm5.414-.614a.75.75 0 0 0-.865.614l-.528 3.118a.75.75 0 1 0 1.479.25l.528-3.118a.75.75 0 0 0-.614-.864M7.5 18a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3m9 0a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3" clip-rule="evenodd"/></svg>
+                    <span>Cart</span>
+                </button>
+                <div class="lang-currency">
+                    <select id="language-select">
+                        <option value="en">English</option>
+                    </select>
+                    <select id="currency-select">
+                        <option value="usd">USD</option>
+                        <option value="eur">EUR</option>
+                        <option value="gbp">GBP</option>
+                        <option value="inr">INR</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="shop-header">
+            <h1>Shop Collections</h1>
+        </section>
+
+        <div class="season-tabs" role="tablist">
+            <button class="season-tab active" data-target="winter">Winter Collection</button>
+            <button class="season-tab" data-target="summer">Summer Collection</button>
+        </div>
+
+        <section class="collections">
+            <div id="winter" class="collection active">
+                <h2>Winter Collection</h2>
+                <p>Cozy coats, warm knits, and seasonal essentials.</p>
+                <div class="products">
+                    <div class="product">
+                        <img src="Assets/Images/wool.jpg" alt="Wool Coat">
+                        <div class="product-info">
+                            <div class="product-title">Wool Blend Coat</div>
+                            <div class="product-price">$129.00</div>
+                            <button class="add-to-cart" data-id="101" data-title="Wool Blend Coat" data-price="129.00" data-image="Assets/Images/wool.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="Assets/Images/sweater.jpg" alt="Knit Sweater">
+                        <div class="product-info">
+                            <div class="product-title">Chunky Knit Sweater</div>
+                            <div class="product-price">$69.00</div>
+                            <button class="add-to-cart" data-id="102" data-title="Chunky Knit Sweater" data-price="69.00" data-image="Assets/Images/sweater.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="Assets/Images/puffer.jpg" alt="Puffer Jacket">
+                        <div class="product-info">
+                            <div class="product-title">Puffer Jacket</div>
+                            <div class="product-price">$99.00</div>
+                            <button class="add-to-cart" data-id="103" data-title="Puffer Jacket" data-price="99.00" data-image="Assets/Images/puffer.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="Assets/Images/scarf.jpg" alt="Wool Scarf">
+                        <div class="product-info">
+                            <div class="product-title">Wool Scarf</div>
+                            <div class="product-price">$29.00</div>
+                            <button class="add-to-cart" data-id="104" data-title="Wool Scarf" data-price="29.00" data-image="Assets/Images/scarf.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="summer" class="collection">
+                <h2>Summer Collection</h2>
+                <p>Lightweight layers, swimwear, and summer accessories.</p>
+                <div class="products">
+                    <div class="product">
+                        <img src="Assets/Images/linen.jpg" alt="Linen Shirt">
+                        <div class="product-info">
+                            <div class="product-title">Linen Shirt</div>
+                            <div class="product-price">$49.00</div>
+                            <button class="add-to-cart" data-id="201" data-title="Linen Shirt" data-price="49.00" data-image="Assets/Images/linen.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="Assets/Images/shorts.jpg" alt="Shorts">
+                        <div class="product-info">
+                            <div class="product-title">Casual Shorts</div>
+                            <div class="product-price">$39.00</div>
+                            <button class="add-to-cart" data-id="202" data-title="Casual Shorts" data-price="39.00" data-image="Assets/Images/shorts.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="Assets/Images/sandal.jpg" alt="Sandals">
+                        <div class="product-info">
+                            <div class="product-title">Leather Sandals</div>
+                            <div class="product-price">$59.00</div>
+                            <button class="add-to-cart" data-id="203" data-title="Leather Sandals" data-price="59.00" data-image="Assets/Images/sandal.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="Assets/Images/glasses7.jpg" alt="Sunglasses">
+                        <div class="product-info">
+                            <div class="product-title">Classic Sunglasses</div>
+                            <div class="product-price">$79.00</div>
+                            <button class="add-to-cart" data-id="204" data-title="Classic Sunglasses" data-price="79.00" data-image="Assets/Images/glasses7.jpg" style="background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Add to cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-container">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <h3>unicoz</h3>
+                            <p>Your premier destination for fashion and style. We bring you the latest trends in clothing, accessories, and lifestyle products.</p>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="Twitter">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="Instagram">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987s11.987-5.367 11.987-11.987C24.004 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.297-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323c-.875.807-2.026 1.297-3.323 1.297zm7.83-9.281c-.49 0-.98-.49-.98-.98s.49-.98.98-.98.98.49.98.98-.49.98-.98.98z"/>
+                                </svg>
+                            </a>
+                            <a href="#" aria-label="LinkedIn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+      
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="feedback.html">Feedback</a></li>
+                        </ul>
+                    </div>
+      
+                    <div class="footer-section">
+                        <h4>Customer Service</h4>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Returns & Exchanges</a></li>
+                            <li><a href="#">Size Guide</a></li>
+                            <li><a href="#">Track Your Order</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+      
+                    <div class="footer-section">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+    
+                <div class="footer-bottom">
+                    <div class="footer-bottom-content">
+                        <p>&copy; 2024 Unicoz. All rights reserved.</p>
+                        <div class="footer-bottom-links">
+                            <a href="#">Privacy Policy</a>
+                            <a href="#">Terms of Service</a>
+                            <a href="#">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+                        <script>
+                // Basic tab switching for collections
+                document.querySelectorAll('.season-tab').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                                document.querySelectorAll('.season-tab').forEach(b => b.classList.remove('active'));
+                                btn.classList.add('active');
+                                const target = btn.getAttribute('data-target');
+                                document.querySelectorAll('.collection').forEach(c => c.classList.remove('active'));
+                                const el = document.getElementById(target);
+                                if (el) el.classList.add('active');
+                        })
+                })
+        </script>
+
+        <!-- Search Overlay -->
+        <div id="search-overlay" class="search-overlay">
+            <div class="search-container">
+                <button id="close-search">&times;</button>
+                <div class="search-content">
+                    <h2>Search Products</h2>
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search for items...">
+                        <button id="search-submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#fff" fill-rule="evenodd" d="M10.44 2.75a7.69 7.69 0 1 0 4.615 13.842c.058.17.154.329.29.464l3.84 3.84a1.21 1.21 0 0 0 1.71-1.712l-3.84-3.84a1.2 1.2 0 0 0-.463-.289A7.69 7.69 0 0 0 10.44 2.75m-5.75 7.69a5.75 5.75 0 1 1 11.5 0a5.75 5.75 0 0 1-11.5 0" clip-rule="evenodd"/></svg>
+                        </button>
+                    </div>
+                    <div id="search-results" class="search-results">
+                        <!-- Search results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Sidebar / Modal (Unified) -->
+        <aside id="cart-sidebar" class="cart-sidebar">
+            <button id="close-cart">&times;</button>
+            <h3>Cart</h3>
+            <div id="cart-items"></div>
+            <div class="cart-footer">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+                <button id="clear-cart-btn" style="margin-right:10px; background:#222; color:#fff; border:none; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer;">Clear All</button>
+                <button id="checkout-btn" class="primary">Checkout</button>
+            </div>
+        </aside>
+
+        <script src="main.js"></script>
+</body>
+
+</html>
